@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Traders | Premium Namkeen & Snacks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfbf7;
+        }
+        .brand-color {
+            color: #d97706;
+        }
+        .bg-brand {
+            background-color: #d97706;
+        }
+        .hover-bg-brand:hover {
+            background-color: #b45309;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 50;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+            opacity: 0;
+            transition: opacity 0.5s, bottom 0.5s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bowl-food text-3xl brand-color"></i>
+                <span class="text-2xl font-bold text-gray-800 tracking-tight">Yash<span class="brand-color">Traders</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#" class="hover:text-orange-600 transition">Home</a>
+                <a href="#products" class="hover:text-orange-600 transition">Products</a>
+                <a href="#about" class="hover:text-orange-600 transition">About Us</a>
+                <a href="#contact" class="hover:text-orange-600 transition">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-orange-600 transition">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="cart-badge hidden">0</span>
+                </button>
+                <button class="bg-brand text-white px-5 py-2 rounded-full font-medium hover-bg-brand transition shadow-md">
+                    Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-orange-50 overflow-hidden">
+        <div class="container mx-auto px-4 py-16 md:py-24 flex flex-col-reverse md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-left z-10">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                    Taste the <span class="brand-color">Crunch</span> of Tradition
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    Premium quality Namkeen, Bhujia, and Snacks delivered fresh to your doorstep. Experience the authentic taste of Yash Traders.
+                </p>
+                <a href="#products" class="inline-block bg-brand text-white text-lg px-8 py-3 rounded-full font-semibold hover-bg-brand transition shadow-lg transform hover:scale-105">
+                    Shop Now
+                </a>
+            </div>
+            <div class="md:w-1/2 mb-10 md:mb-0 flex justify-center relative">
+                <div class="absolute w-64 h-64 bg-orange-200 rounded-full filter blur-3xl opacity-50 -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1613919113640-25732ec5e61f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Indian Snacks" class="rounded-2xl shadow-2xl w-3/4 object-cover rotate-3 hover:rotate-0 transition duration-500">
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Best Sellers</h2>
+                <div class="w-24 h-1 bg-brand mx-auto rounded"></div>
+                <p class="text-gray-500 mt-4">Handpicked favorites just for you</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-12 bg-orange-50">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-6">
+                <i class="fa-solid fa-truck-fast text-4xl brand-color mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Fast Delivery</h3>
+                <p class="text-gray-600">Fresh snacks delivered within 24 hours.</p>
+            </div>
+            <div class="p-6">
+                <i class="fa-solid fa-shield-halved text-4xl brand-color mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Hygienic Packing</h3>
+                <p class="text-gray-600">Sealed with care to maintain crunchiness.</p>
+            </div>
+            <div class="p-6">
+                <i class="fa-solid fa-tags text-4xl brand-color mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Best Prices</h3>
+                <p class="text-gray-600">Wholesale rates for retail customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Yash<span class="text-orange-500">Traders</span></h3>
+                    <p class="text-gray-400">Bringing the authentic taste of Indian namkeen to every home. Quality you can trust.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-orange-500">Home</a></li>
+                        <li><a href="#products" class="hover:text-orange-500">Shop</a></li>
+                        <li><a href="#" class="hover:text-orange-500">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fa-solid fa-phone mr-2"></i> +91 98765 43210</li>
+                        <li><i class="fa-solid fa-envelope mr-2"></i> order@yashtraders.com</li>
+                        <li><i class="fa-solid fa-location-dot mr-2"></i> Main Market, City Center</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-md text-gray-900 focus:outline-none">
+                        <button class="bg-brand px-4 py-2 rounded-r-md hover:bg-orange-700">Sub</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                &copy; 2023 Yash Traders. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col">
+        <div class="p-4 bg-gray-50 border-b flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-800">Your Cart</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-red-500">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Cart items injected here -->
+            <div class="text-center text-gray-500 mt-10">
+                <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-50"></i>
+                <p>Your cart is empty.</p>
+            </div>
+        </div>
+        <div class="p-4 border-t bg-gray-50">
+            <div class="flex justify-between text-lg font-bold mb-4">
+                <span>Total:</span>
+                <span id="cart-total">₹0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-brand text-white py-3 rounded-lg font-semibold hover-bg-brand transition shadow-md">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+    <!-- Overlay for Cart -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <!-- Toast Notification Element -->
+    <div id="toast">Item added to cart!</div>
+
+    <script>
+        // --- Data ---
+        const products = [
+            {
+                id: 1,
+                name: "Maheen Makka",
+                description: "Fine corn snack, crispy and lightly salted.",
+                price: 120,
+                image: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: "Smart Gut",
+                description: "A special savory treat for the bold taste.",
+                price: 80,
+                image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.2
+            },
+            {
+                id: 3,
+                name: "Disco Diwana",
+                description: "Spicy mix that makes your taste buds dance.",
+                price: 150,
+                image: "https://images.unsplash.com/photo-1566454825481-4e48f80aa4d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.8
+            },
+            {
+                id: 4,
+                name: "Conflex Mixture",
+                description: "Crunchy cornflakes mixed with nuts and spices.",
+                price: 140,
+                image: "https://images.unsplash.com/photo-1604542031651-5337d8914e58?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.6
+            },
+            {
+                id: 5,
+                name: "Chana Dal Namkeen",
+                description: "Traditional fried split bengal gram snack.",
+                price: 100,
+                image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.7
+            },
+            {
+                id: 6,
+                name: "Moong Bhujiya",
+                description: "Classic tea-time snack made from moong dal.",
+                price: 110,
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60",
+                rating: 4.9
+            }
+        ];
+
+        // --- State ---
+        let cart = JSON.parse(localStorage.getItem('yash_cart')) || [];
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+
+        // --- Functions ---
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-xl card-shadow overflow-hidden flex flex-col">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                        <div class="absolute top-2 right-2 bg-white px-2 py-1 rounded-md text-xs font-bold shadow">
+                            <i class="fa-solid fa-star text-yellow-400"></i> ${product.rating}
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">${product.name}</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-1">${product.description}</p>
+                        <div class="flex justify-between items-center mt-auto">
+                            <span class="text-2xl font-bold brand-color">₹${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`Added ${product.name} to cart`);
+            
+            // Open cart automatically on first add
+            // toggleCart(true);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    saveCart();
+                    updateCartUI();
+                }
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('yash_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            // Update Badge
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.innerText = totalItems;
+            if (totalItems > 0) {
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+
+            // Update List
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center text-gray-500 mt-10">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-50"></i>
+                        <p>Your cart is empty.</p>
+                        <button onclick="toggleCart()" class="mt-4 text-brand-color underline">Start Shopping</button>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                        <img src="${item.image}" class="w-16 h-16 object-cover rounded-md">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-gray-800 text-sm">${item.name}</h4>
+                            <div class="text-brand-color font-semibold">₹${item.price * item.quantity}</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <div class="flex items-center bg-gray-100 rounded-lg">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="px-2 py-1 text-gray-600 hover:bg-gray-200 rounded-l-lg">-</button>
+                                <span class="px-2 text-sm font-medium">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="px-2 py-1 text-gray-600 hover:bg-gray-200 rounded-r-lg">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update Total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.innerText = `₹${total}`;
+        }
+
+        function toggleCart(forceOpen = null) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            const isClosed = sidebar.classList.contains('translate-x-full');
+            const shouldOpen = forceOpen !== null ? forceOpen : isClosed;
+
+            if (shouldOpen) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast("Cart is empty!");
+                return;
+            }
+            // Simulate Checkout
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            if(confirm(`Proceed to pay ₹${total}? This is a demo checkout.`)) {
+                cart = [];
+                saveCart();
+                updateCartUI();
+                toggleCart(false);
+                showToast("Order placed successfully! 🎉");
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
